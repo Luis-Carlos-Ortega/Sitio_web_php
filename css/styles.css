@@ -1,0 +1,369 @@
+/* VARIABLES DE COLOR Y FUENTES */
+:root {
+  --bg-oscuro: #0a0a0b;
+  --bg-tarjeta: #121316;
+  --color-azul: #1E5EFF ; 
+  --gradiente:linear-gradient(135deg, #123D7A 0%, #00CFFF 100%);
+  --texto-blanco: #ffffff;
+  --texto-gris: #a0a0a0;
+  --border-color: #22242a;
+  --fuente-principal: 'Impact', 'Arial Black', sans-serif;
+  --fuente-secundaria: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-oscuro);
+  color: var(--texto-blanco);
+  font-family: var(--fuente-secundaria);
+  line-height: 1.6;
+}
+
+/* ENCABEZADO Y NAVEGACIÓN  */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 80px;
+  background-color: var(--bg-oscuro);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo h2 {
+  font-family: var(--fuente-principal);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: var(--texto-blanco);
+  text-transform: uppercase;
+}
+
+nav div {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  align-items: center;
+}
+
+nav li {
+  list-style: none;
+}
+
+nav a {
+  color: var(--texto-blanco);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: var(--gradiente);
+}
+
+/* SECCIÓN HERO (PORTADA)  */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 60px 80px;
+  min-height: 80vh;
+}
+
+.hero-texto {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-texto .tagline {
+  color: var(--color-azul);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.hero-texto h1 {
+  font-family: var(--fuente-principal);
+  font-size: 4.5rem;
+  line-height: 0.95;
+  color: var(--texto-blanco);
+  text-transform: uppercase;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.hero-texto .descripcion {
+  color: var(--texto-gris);
+  font-size: 1.1rem;
+  margin-bottom: 35px;
+  max-width: 480px;
+}
+
+.hero-texto .descripcion strong {
+  color: var(--color-azul);
+}
+
+/* Botones Hero */
+.hero-botones {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.btn-primario {
+  background-color: var(--color-azul);
+  color: #000000;
+  font-weight: 800;
+  padding: 16px 32px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.btn-primario:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.btn-video {
+  color: var(--texto-blanco);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-video span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border: 2px solid var(--texto-blanco);
+  border-radius: 50%;
+  font-size: 0.8rem;
+  padding-left: 2px;
+}
+
+/* Imagen Hero */
+.hero-imagen {
+  flex: 2;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.hero-imagen img {
+  max-width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  
+}
+
+/*  TARJETAS DE SERVICIO */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  padding: 20px 80px 10px 80px;
+}
+
+.tarjeta-servicio {
+  background-color: var(--bg-tarjeta);
+  border: 1px solid var(--border-color);
+  padding: 25px 30px;
+  border-radius: 12px;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.tarjeta-servicio:hover {
+  border-color: var(--color-azul);
+}
+
+.tarjeta-servicio h3 {
+  font-family: var(--fuente-principal);
+  font-size: 1.4rem;
+  color: var(--texto-blanco);
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.tarjeta-servicio p {
+  color: var(--texto-gris);
+  font-size: 0.95rem;
+}
+
+/*  DISEÑO RESPONSIVO (MÓVILES Y TABLETS) */
+@media (max-width: 992px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .hero-texto h1 {
+    font-size: 3rem;
+  }
+
+  .hero-botones {
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .hero-imagen {
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .servicios-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}    
+
+/*  SECCIÓN FINAL*/
+
+/* Contenedor externo para dar espacio alrededor */
+.contenedor-final {
+    padding: 0px 80px; /* Mismo padding lateral que el hero */
+    background-color: var(--bg-oscuro);
+}
+
+/* El banner oscuro con bordes redondeados */
+.banner-cta {
+    background-color: #111111; /* Un gris muy oscuro, casi negro */
+    border: 1px solid #222222; /* Borde sutil */
+    border-radius: 15px; /* Bordes muy redondeados como en la imagen */
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Distribuye las 3 partes */
+    gap: 30px;
+}
+
+/* Parte Izquierda (Icono y Título) */
+.cta-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1; /* Toma espacio proporcional */
+}
+
+.icono-dumbbell {
+    width: 80px;
+    height: auto;
+}
+
+.cta-izquierda h2 {
+  font-family: var(--fuente-principal); 
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--texto-blanco);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* La clase .resaltado que usamos en el PHP para poner "TU VIDA" en verde */
+.cta-izquierda h2 .resaltado {
+    color: var(--color-azul);
+}
+
+/* Parte Central (Descripción y línea)  */
+.cta-central {
+    flex: 1.5; 
+    padding-left: 30px;
+    border-left: 1px solid #333333; /* La línea divisoria vertical */
+}
+
+.cta-central p {
+    color: var(--texto-gris);
+    font-size: 0.95rem;
+    margin: 0;
+    max-width: 350px; /* Evita que el texto se estire demasiado */
+}
+
+/* Parte Derecha (Botón) */
+.cta-derecha {
+    flex: 0.8;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Estilo específico para este botón final */
+.btn-neon-final {
+    background-color: var(--gradiente);
+    color: #000000;
+    font-weight: 800;
+    padding: 18px 35px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-radius: 8px; /* Bordes ligeramente redondeados */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto al pasar el mouse (hover) */
+.btn-neon-final:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(51, 31, 98, 0.5); 
+}
+
+.btn-neon-final span {
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Responsive para esta sección  */
+@media (max-width: 992px) {
+    .banner-cta {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .cta-izquierda {
+        flex-direction: column;
+    }
+
+    .cta-central {
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid #333333;
+        padding-top: 20px;
+    }
+
+    .cta-derecha {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .btn-neon-final {
+        width: 100%;
+        justify-content: center;
+    }
+}

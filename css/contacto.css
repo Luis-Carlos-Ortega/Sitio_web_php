@@ -1,0 +1,262 @@
+:root {
+    --bg-oscuro: #0a0a0b;
+    --bg-tarjeta: #121316;
+    --color-azul: #1E5EFF ; 
+    --texto-blanco: #ffffff;
+    --texto-gris: #a0a0a0;
+    --border-color: #22242a;
+    --fuente-principal: 'Impact', 'Arial Black', sans-serif;
+    --fuente-secundaria: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*Header */
+
+body {
+    background-color: var(--bg-oscuro);
+    color: var(--texto-blanco);
+    font-family: var(--fuente-secundaria);
+    line-height: 1.6;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background-color: var(--bg-oscuro);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo h2 {
+    font-family: var(--fuente-principal);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    color: var(--texto-blanco);
+    text-transform: uppercase;
+}
+
+nav div {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--texto-blanco);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--color-azul);
+}
+ /*  Titulo */
+.contenedor-principal{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 80px;
+  min-height: 30vh;
+}
+
+.contenedor-texto h1{
+  color: var(--color-azul);
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.contenedor-texto p {
+  color: var(--texto-gris);
+  font-size: 1.1rem;
+  margin-bottom: 35px;
+  max-width: 480px;
+}
+
+/*  DISEÑO RESPONSIVO (MÓVILES Y TABLETS) */
+@media (max-width: 992px) {
+  .navbar {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .hero {
+    flex-direction: column;
+    padding: 40px 20px;
+    text-align: center;
+  }
+
+  .hero-texto h1 {
+    font-size: 3rem;
+  }
+
+  .hero-botones {
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .hero-imagen {
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  .servicios-grid {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+
+/* Coloca tarjetas lado a lado */
+.contenedor-contacto {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; /* Mantiene ambas tarjetas del mismo alto */
+    gap: 30px; /* Espacio entre las dos tarjetas */
+    padding: 40px 80px;
+    background-color: var(--bg-oscuro);
+}
+
+/* Estilo individual para cada tarjeta */
+.tarjeta-contacto {
+    flex: 1; /* Hace que ambas tarjetas midan exactamente lo mismo de ancho */
+    background-color: #111111;
+    border: 1px solid #222222;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+}
+
+/* --- Estilos para los campos del formulario --- */
+.tarjeta-contacto label {
+    display: block;
+    color: var(--texto-blanco);
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.tarjeta-contacto input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    box-sizing: border-box; /* Evita que el input se salga de la tarjeta */
+}
+
+.tarjeta-contacto input:focus {
+    outline: none;
+    border-color: var(--color-verde-neon);
+}
+.btn-enviar{
+    background-color: var(--color-azul);
+    color: #000000;
+    font-weight: 800;
+    padding: 18px 35px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-radius: 8px; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* --- Estilos para la tarjeta de información --- */
+.info-item {
+    margin-bottom: 25px;
+    
+}
+
+.info-item h3 {
+    color: var(--color-verde-neon);
+    font-size: 1.1rem;
+    margin: 0 0 5px 0;
+}
+
+.info-item h4 {
+    color: var(--texto-blanco);
+    font-size: 1rem;
+    font-weight: 400;
+    margin: 0;
+}
+
+/* --- Adaptabilidad en pantallas móviles --- */
+@media (max-width: 768px) {
+    .contenedor-contacto {
+        flex-direction: column; /* Apila las tarjetas verticalmente en celulares */
+        padding: 20px;
+    }
+}
+/*  SECCIÓN FINAL CTA (BANNER)*/
+
+/* Contenedor externo para dar espacio alrededor */
+.contenedor-final {
+    padding: 0px 80px; /* Mismo padding lateral que el hero */
+    background-color: var(--bg-oscuro);
+}
+
+/* El banner oscuro con bordes redondeados */
+.banner-cta {
+    background-color: #111111; /* Un gris muy oscuro, casi negro */
+    border: 1px solid #222222; /* Borde sutil */
+    border-radius: 15px; /* Bordes muy redondeados como en la imagen */
+    padding: 40px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Distribuye las 3 partes */
+    gap: 30px;
+}
+
+/* Parte Izquierda */
+.cta-izquierda h2 {
+  font-family: var(--fuente-principal); 
+  font-size: 1.1rem;
+  line-height: 1.2;
+  color: var(--texto-blanco);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.cta-izquierda h2 .resaltado {
+    color: var(--color-azul);
+}
+
+/* Parte Central (Descripción y línea)  */
+.cta-central {
+    flex: 1.5; 
+    padding-left: 30px;
+    border-left: 1px solid #333333; /* La línea divisoria vertical */
+}
+
+.cta-central {
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cta-derecha {
+    flex: 0.8;
+    display: flex;
+    justify-content: flex-end;
+}
